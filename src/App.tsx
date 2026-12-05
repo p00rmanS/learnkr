@@ -1,24 +1,26 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { HashRouter, NavLink, Route, Routes, useLocation } from 'react-router-dom';
 import { db } from './lib/db';
 import { getCardsDue } from './lib/srs';
 import { useAppStore } from './store';
 import { Home } from './pages/Home';
 import { Path } from './pages/Path';
-import { LessonPlayer } from './pages/LessonPlayer';
-import { Letters } from './pages/Letters';
-import { Build } from './pages/Build';
-import { Review } from './pages/Review';
-import { StoryList, StoryReader } from './pages/Stories';
-import { Kids } from './pages/Kids';
-import { Phrasebook } from './pages/Phrasebook';
-import { Settings } from './pages/Settings';
-import { Placement } from './pages/Placement';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { StreakChip } from './components/Growth';
 import { useOnline } from './lib/pwa';
-import { Progress as ProgressPage } from './pages/Progress';
 import { applyShields, normalize } from './lib/growth';
+
+const LessonPlayer = lazy(() => import('./pages/LessonPlayer').then((m) => ({ default: m.LessonPlayer })));
+const Letters = lazy(() => import('./pages/Letters').then((m) => ({ default: m.Letters })));
+const Build = lazy(() => import('./pages/Build').then((m) => ({ default: m.Build })));
+const Review = lazy(() => import('./pages/Review').then((m) => ({ default: m.Review })));
+const StoryList = lazy(() => import('./pages/Stories').then((m) => ({ default: m.StoryList })));
+const StoryReader = lazy(() => import('./pages/Stories').then((m) => ({ default: m.StoryReader })));
+const Kids = lazy(() => import('./pages/Kids').then((m) => ({ default: m.Kids })));
+const Phrasebook = lazy(() => import('./pages/Phrasebook').then((m) => ({ default: m.Phrasebook })));
+const Settings = lazy(() => import('./pages/Settings').then((m) => ({ default: m.Settings })));
+const Placement = lazy(() => import('./pages/Placement').then((m) => ({ default: m.Placement })));
+const ProgressPage = lazy(() => import('./pages/Progress').then((m) => ({ default: m.Progress })));
 
 const NAV = [
   { to: '/', label: 'Home', end: true },
@@ -116,10 +118,11 @@ function Shell() {
         </header>
       )}
       {inLesson ? (
-        <ErrorBoundary key={pathname}><Routes><Route path="/learn/:id" element={<LessonPlayer />} /></Routes></ErrorBoundary>
+        <ErrorBoundary key={pathname}><Suspense fallback={null}><Routes><Route path="/learn/:id" element={<LessonPlayer />} /></Routes></Suspense></ErrorBoundary>
       ) : (
         <main>
           <ErrorBoundary key={pathname}>
+          <Suspense fallback={null}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/learn" element={<Path />} />
@@ -135,6 +138,7 @@ function Shell() {
             <Route path="/placement" element={<Placement />} />
             <Route path="*" element={<Home />} />
           </Routes>
+          </Suspense>
           </ErrorBoundary>
         </main>
       )}
