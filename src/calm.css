@@ -37,3 +37,26 @@ body { font-size: 17px; line-height: 1.6; }
 .tape::before,
 .hero-stage::before,
 .lesson::after { display: none; }
+
+.plan-summary { display: flex; gap: 14px; flex-wrap: wrap; margin: 28px 0 8px; }
+.plan-summary > div { flex: 1 1 180px; padding: 16px 18px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+.plan-num { display: block; font-size: 32px; font-weight: 700; color: var(--ink); line-height: 1.1; }
+.plan-summary small, .plan-count, .plan-daily small { color: var(--muted); font-size: 14px; }
+.plan-daily { margin: 22px 0 28px; padding: 18px 20px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+.plan-daily h2 { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
+.plan-daily ol { display: grid; gap: 10px; padding: 0; margin: 0; list-style: none; }
+.plan-daily li { display: grid; gap: 2px; }
+.plan-weeks { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
+.plan-week { padding: 20px 22px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+.plan-week.current { border-color: var(--ph); box-shadow: 0 0 0 3px var(--ph-soft); }
+.plan-week header { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.plan-wk { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ph-ink); }
+.plan-tag { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--ph-soft); color: var(--ph-ink); }
+.plan-tag.done { background: #e2f0e9; color: #2d6a50; }
+.plan-week h3 { font-size: 21px; font-weight: 700; margin: 8px 0 4px; }
+.plan-goal { color: var(--muted); }
+.plan-bar { height: 6px; background: var(--card-2); border-radius: 999px; overflow: hidden; margin: 14px 0 6px; }
+.plan-bar i { display: block; height: 100%; background: var(--ph); }
+.plan-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 10px; }
+.plan-check, .plan-tip { font-size: 15px; line-height: 1.55; margin-top: 8px; }
+.plan-tip { color: var(--muted); }
