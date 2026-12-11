@@ -21,10 +21,12 @@ const Phrasebook = lazy(() => import('./pages/Phrasebook').then((m) => ({ defaul
 const Settings = lazy(() => import('./pages/Settings').then((m) => ({ default: m.Settings })));
 const Placement = lazy(() => import('./pages/Placement').then((m) => ({ default: m.Placement })));
 const ProgressPage = lazy(() => import('./pages/Progress').then((m) => ({ default: m.Progress })));
+const Plan = lazy(() => import('./pages/Plan').then((m) => ({ default: m.Plan })));
 
 const NAV = [
   { to: '/', label: 'Home', end: true },
   { to: '/learn', label: 'Road' },
+  { to: '/plan', label: '12-week plan' },
   { to: '/stories', label: 'Stories' },
   { to: '/kids', label: 'Kids' },
   { to: '/hangul', label: 'Letters' },
@@ -44,6 +46,7 @@ const TITLES: [string, string][] = [
   ['/settings', 'Settings'],
   ['/progress', 'Progress'],
   ['/placement', 'Placement quiz'],
+  ['/plan', '12-week plan'],
 ];
 
 function Shell() {
@@ -136,6 +139,7 @@ function Shell() {
             <Route path="/settings" element={<Settings />} />
             <Route path="/progress" element={<ProgressPage />} />
             <Route path="/placement" element={<Placement />} />
+            <Route path="/plan" element={<Plan />} />
             <Route path="*" element={<Home />} />
           </Routes>
           </Suspense>
