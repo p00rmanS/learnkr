@@ -60,3 +60,19 @@ body { font-size: 17px; line-height: 1.6; }
 .plan-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 10px; }
 .plan-check, .plan-tip { font-size: 15px; line-height: 1.55; margin-top: 8px; }
 .plan-tip { color: var(--muted); }
+
+.topik { max-width: 720px; }
+.topik-progress { height: 6px; background: var(--card-2); border-radius: 999px; overflow: hidden; margin: 14px 0 22px; }
+.topik-progress i { display: block; height: 100%; background: var(--ph); transition: width 0.3s; }
+.topik-skill { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ph-ink); background: var(--ph-soft); padding: 3px 10px; border-radius: 999px; }
+.topik-prompt { font-size: clamp(22px, 3vw, 30px); font-weight: 700; line-height: 1.35; margin: 14px 0 22px; white-space: pre-line; }
+.topik-options { display: grid; gap: 10px; }
+.topik-opt { text-align: left; font-size: 17px; padding: 14px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; cursor: pointer; color: var(--ink); }
+.topik-opt:hover:not(:disabled) { border-color: var(--ph); }
+.topik-opt:disabled { cursor: default; }
+.topik-opt.right { border-color: #2d6a50; background: #e2f0e9; }
+.topik-opt.wrong { border-color: #94392e; background: #f5e4e0; }
+.topik-num { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--card-2); font-size: 13px; font-weight: 700; margin-right: 6px; }
+.topik-why { margin-top: 18px; padding: 16px 18px; border-radius: 12px; font-size: 16px; line-height: 1.55; }
+.topik-why.good { background: #e2f0e9; }
+.topik-why.bad { background: #f5e4e0; }

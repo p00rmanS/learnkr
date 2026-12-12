@@ -22,11 +22,13 @@ const Settings = lazy(() => import('./pages/Settings').then((m) => ({ default: m
 const Placement = lazy(() => import('./pages/Placement').then((m) => ({ default: m.Placement })));
 const ProgressPage = lazy(() => import('./pages/Progress').then((m) => ({ default: m.Progress })));
 const Plan = lazy(() => import('./pages/Plan').then((m) => ({ default: m.Plan })));
+const Topik = lazy(() => import('./pages/Topik').then((m) => ({ default: m.Topik })));
 
 const NAV = [
   { to: '/', label: 'Home', end: true },
   { to: '/learn', label: 'Road' },
   { to: '/plan', label: '12-week plan' },
+  { to: '/topik', label: 'Practice test' },
   { to: '/stories', label: 'Stories' },
   { to: '/kids', label: 'Kids' },
   { to: '/hangul', label: 'Letters' },
@@ -47,6 +49,7 @@ const TITLES: [string, string][] = [
   ['/progress', 'Progress'],
   ['/placement', 'Placement quiz'],
   ['/plan', '12-week plan'],
+  ['/topik', 'Practice test'],
 ];
 
 function Shell() {
@@ -140,6 +143,7 @@ function Shell() {
             <Route path="/progress" element={<ProgressPage />} />
             <Route path="/placement" element={<Placement />} />
             <Route path="/plan" element={<Plan />} />
+            <Route path="/topik" element={<Topik />} />
             <Route path="*" element={<Home />} />
           </Routes>
           </Suspense>
