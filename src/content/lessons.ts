@@ -436,6 +436,7 @@ import { EXTRA13 } from './lessons-more13';
 import { ADVANCED } from './lessons-advanced';
 import { INTERMEDIATE } from './lessons-intermediate';
 import { PRACTICAL } from './lessons-practical';
+import { WORK } from './lessons-work';
 import { KIDS8 } from './lessons-kids-basics';
 import { KIDS9 } from './lessons-kids-food';
 import { KIDS10 } from './lessons-kids-more';
@@ -481,6 +482,7 @@ const RAW_LESSONS: Lesson[] = [
   ...ADVANCED,
   ...INTERMEDIATE,
   ...PRACTICAL,
+  ...WORK,
 ];
 
 /** Small stable PRNG so the same quiz always shows its options in the same order. */
