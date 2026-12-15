@@ -76,7 +76,7 @@ export function Phrasebook() {
             <button type="button" className="pb-play" onClick={() => speakKorean(r.korean, slow ? 0.7 : 1)} aria-label={`Hear ${r.korean}`}><Speaker width={18} height={18} /></button>
             <div className="pb-main">
               <div className="pb-ko">{r.korean}</div>
-              {r.say && <div className="pb-say">{r.say}<span>{r.rom}</span></div>}
+              {r.say && <div className="pb-say">{r.say}{r.rom !== r.say && <span>{r.rom}</span>}</div>}
             </div>
             <div className="pb-en">{r.english}{tl && glossTl(r.english) && <em className="pb-tl">{glossTl(r.english)}</em>}</div>
             <Link to={`/learn/${r.lesson}`} className="pb-tag" title="Open the lesson">{r.lesson}</Link>
