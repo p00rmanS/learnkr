@@ -107,3 +107,15 @@ body { font-size: 17px; line-height: 1.6; }
 .trace-chip.on { background: var(--ph); color: var(--ph-on); border-color: var(--ph); }
 .trace-chip.done::after { content: ''; display: block; }
 .trace-chip.done { box-shadow: inset 0 -3px 0 #2d6a50; }
+
+.trace-order { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.trace-order polyline { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.6; }
+.trace-order circle { stroke: #fff; stroke-width: 1.4; }
+.trace-order text { font-family: var(--mono); font-size: 4.6px; font-weight: 700; fill: #fff; }
+.trace-order .todo polyline { stroke: rgba(24, 24, 27, 0.25); stroke-dasharray: 2 2.4; }
+.trace-order .todo circle { fill: rgba(24, 24, 27, 0.35); }
+.trace-order .next polyline { stroke: var(--blue); stroke-dasharray: 3 2; stroke-width: 3.2; }
+.trace-order .next circle { fill: var(--blue); }
+.trace-order .done polyline { stroke: #2d6a50; }
+.trace-order .done circle { fill: #2d6a50; }
+.trace-order-count { font-size: 15px; font-weight: 700; color: var(--ink); }
