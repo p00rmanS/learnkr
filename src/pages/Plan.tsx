@@ -21,8 +21,9 @@ export function Plan() {
   return (
     <div className="page plan">
       <p className="eyebrow">Three-month path</p>
-      <h1 className="h-page" style={{ marginTop: 14 }}>Korean in twelve weeks.</h1>
+      <h1 className="h-page" style={{ marginTop: 14 }}>From zero to hero, in twenty weeks.</h1>
       <p className="lede">{PLAN_NOTE}</p>
+      <p className="lede">Weeks 1 to 12 take you to everyday conversation. Weeks 13 to 20 finish the advanced grammar on the road.</p>
 
       <div className="plan-summary">
         <div>
