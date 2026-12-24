@@ -27,7 +27,7 @@ const Topik = lazy(() => import('./pages/Topik').then((m) => ({ default: m.Topik
 const NAV = [
   { to: '/', label: 'Home', end: true },
   { to: '/learn', label: 'Road' },
-  { to: '/plan', label: '12-week plan' },
+  { to: '/plan', label: 'Zero to hero' },
   { to: '/topik', label: 'Practice test' },
   { to: '/stories', label: 'Stories' },
   { to: '/kids', label: 'Kids' },
@@ -48,7 +48,7 @@ const TITLES: [string, string][] = [
   ['/settings', 'Settings'],
   ['/progress', 'Progress'],
   ['/placement', 'Placement quiz'],
-  ['/plan', '12-week plan'],
+  ['/plan', 'Zero to hero'],
   ['/topik', 'Practice test'],
 ];
 
