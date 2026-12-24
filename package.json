@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "audit": "tsx scripts/audit.mts",
     "typecheck": "tsc -b",
-    "test": "tsx scripts/test-growth.mts && tsx scripts/audit.mts"
+    "test": "tsx scripts/test-growth.mts && tsx scripts/test-strokes.mts && tsx scripts/audit.mts",
+    "test:strokes": "tsx scripts/test-strokes.mts"
   },
   "dependencies": {
     "dexie": "^4.4.6",
