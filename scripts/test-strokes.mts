@@ -1,5 +1,5 @@
 /** Tests for the stroke-order checker. Run with: npm run test:strokes */
-import { STROKES, checkStrokeOrder, hasStrokeOrder, strokesDone, type Pt, type Stroke } from '../src/lib/strokes.ts';
+import { STROKES, acceptPointer, checkStrokeOrder, hasStrokeOrder, strokesDone, type Pt, type Stroke } from '../src/lib/strokes.ts';
 
 let passed = 0;
 let failed = 0;
@@ -129,6 +129,13 @@ for (const [ch, ref] of Object.entries(STROKES)) {
   const res = checkStrokeOrder(ref, [shift(ref[0], 25, 0)]);
   check('25-unit alignment error not accepted', strokesDone(res) === 0, res[0].status);
 }
+
+// 16. palm rejection: a touch right after the stylus is ignored, a later touch is not
+check('touch right after pen is rejected', !acceptPointer('touch', 200, 1500));
+check('touch long after pen is accepted', acceptPointer('touch', 5000, 1500));
+check('pen is always accepted', acceptPointer('pen', 0, 1500));
+check('mouse is always accepted', acceptPointer('mouse', 0, 1500));
+check('touch before any pen is accepted', acceptPointer('touch', Infinity, 1500));
 
 console.log(`${passed} passed, ${failed} failed`);
 if (failed) process.exit(1);

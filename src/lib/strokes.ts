@@ -139,3 +139,11 @@ export function checkStrokeOrder(ref: Stroke[], user: Stroke[]): StrokeCheck[] {
 export function strokesDone(checks: StrokeCheck[]): number {
   return checks.filter((c) => c.status === 'ok').length;
 }
+
+/**
+ * Palm rejection: while a stylus is in use, touches from a resting hand are ignored.
+ * `msSincePen` is the time since the stylus was last seen.
+ */
+export function acceptPointer(pointerType: string, msSincePen: number, graceMs: number): boolean {
+  return !(pointerType === 'touch' && msSincePen < graceMs);
+}

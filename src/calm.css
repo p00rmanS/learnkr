@@ -119,3 +119,19 @@ body { font-size: 17px; line-height: 1.6; }
 .trace-order .done polyline { stroke: #2d6a50; }
 .trace-order .done circle { fill: #2d6a50; }
 .trace-order-count { font-size: 15px; font-weight: 700; color: var(--ink); }
+
+/* tablet and touch: bigger board, finger-sized buttons, no selection or long-press menus while drawing */
+.trace-board { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.trace-canvas { touch-action: none; -webkit-user-select: none; user-select: none; }
+.trace-actions .btn { min-height: 44px; }
+@media (min-width: 1000px) and (max-width: 1200px) {
+  .trace-board { width: min(520px, 80vw); }
+  .trace-layout { grid-template-columns: minmax(0, 1fr) 300px; }
+}
+@media (min-width: 1201px) {
+  .trace-board { width: min(440px, 36vw); }
+}
+@media (pointer: coarse) {
+  .trace-chip { width: 48px; height: 48px; }
+  .trace-order text { font-size: 5.2px; }
+}
