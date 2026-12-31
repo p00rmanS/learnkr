@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
-import { checkStrokeOrder, hasStrokeOrder, STROKES, strokesDone, type Pt, type StrokeCheck } from '../lib/strokes';
+import { acceptPointer, checkStrokeOrder, hasStrokeOrder, STROKES, strokesDone, type Pt, type StrokeCheck } from '../lib/strokes';
 
 const SIZE = 256;
 const INK_WIDTH = 14;
 const CHECK_WIDTH = 26;
 const TO_UNITS = 100 / SIZE;
+const PEN_GRACE_MS = 1500;
 
-type Px = [number, number];
+type Px = [number, number, number]; // x, y, pressure (0 to 1)
 interface Result { traced: number; stray: number; pass: boolean }
 
 function mask(draw: (ctx: CanvasRenderingContext2D) => void): Uint8ClampedArray {
@@ -113,6 +114,9 @@ function orderMessage(checks: StrokeCheck[], total: number): string {
   }
 }
 
+/** Pen pressure makes the line thicker or thinner. A mouse reports 0.5, which gives the normal width. */
+const widthFor = (p: number) => INK_WIDTH * (0.55 + 0.9 * p);
+
 function paint(canvas: HTMLCanvasElement | null, strokes: Px[][]) {
   if (!canvas) return;
   const ctx = canvas.getContext('2d')!;
@@ -121,16 +125,20 @@ function paint(canvas: HTMLCanvasElement | null, strokes: Px[][]) {
   ctx.fillStyle = '#18181b';
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
-  ctx.lineWidth = INK_WIDTH;
   for (const s of strokes) {
-    ctx.beginPath();
     if (s.length === 1) {
-      ctx.arc(s[0][0], s[0][1], INK_WIDTH / 2, 0, Math.PI * 2);
+      ctx.beginPath();
+      ctx.arc(s[0][0], s[0][1], widthFor(s[0][2]) / 2, 0, Math.PI * 2);
       ctx.fill();
       continue;
     }
-    s.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
-    ctx.stroke();
+    for (let i = 1; i < s.length; i++) {
+      ctx.lineWidth = widthFor((s[i - 1][2] + s[i][2]) / 2);
+      ctx.beginPath();
+      ctx.moveTo(s[i - 1][0], s[i - 1][1]);
+      ctx.lineTo(s[i][0], s[i][1]);
+      ctx.stroke();
+    }
   }
 }
 
@@ -142,6 +150,7 @@ interface Props {
 export function StrokePad({ char, onResult }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const activeRef = useRef<number | null>(null);
+  const penAtRef = useRef(0);
   const [strokes, setStrokes] = useState<Px[][]>([]);
   const [showGuide, setShowGuide] = useState(true);
   const [showOrder, setShowOrder] = useState(true);
@@ -162,10 +171,14 @@ export function StrokePad({ char, onResult }: Props) {
 
   const toPx = (e: React.PointerEvent<HTMLCanvasElement>): Px => {
     const r = e.currentTarget.getBoundingClientRect();
-    return [((e.clientX - r.left) / r.width) * SIZE, ((e.clientY - r.top) / r.height) * SIZE];
+    const pressure = e.pointerType === 'pen' && e.pressure > 0 ? e.pressure : 0.5;
+    return [((e.clientX - r.left) / r.width) * SIZE, ((e.clientY - r.top) / r.height) * SIZE, pressure];
   };
 
   const onDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    if (e.pointerType === 'pen') penAtRef.current = Date.now();
+    const sincePen = Date.now() - penAtRef.current;
+    if (!acceptPointer(e.pointerType, sincePen, PEN_GRACE_MS)) return; // a palm resting on a stylus-tablet
     if (activeRef.current !== null) return; // a second finger does not start a new stroke
     activeRef.current = e.pointerId;
     e.currentTarget.setPointerCapture(e.pointerId);
@@ -176,6 +189,7 @@ export function StrokePad({ char, onResult }: Props) {
 
   const onMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
     if (e.pointerId !== activeRef.current) return;
+    if (e.pointerType === 'pen') penAtRef.current = Date.now();
     const p = toPx(e);
     setStrokes((prev) => {
       const last = prev[prev.length - 1];
@@ -238,6 +252,7 @@ export function StrokePad({ char, onResult }: Props) {
           width={SIZE}
           height={SIZE}
           className="trace-canvas"
+          style={{ touchAction: 'none' }}
           aria-label={`Trace the letter ${char} with your finger, stylus or mouse`}
           role="img"
           onPointerDown={onDown}
